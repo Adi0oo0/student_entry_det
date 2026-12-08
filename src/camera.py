@@ -19,6 +19,7 @@ from detector import letterbox
 
 
 class Camera:
+    """Returns frame by starting a background thread"""
     def __init__(self, source=0):
         self.source = cv2.VideoCapture(source)
         self.frame = None
@@ -39,7 +40,7 @@ class Camera:
             ret, frame = self.source.read()
             if ret:
                 self.frame = frame
-            time.sleep(0.01)   # compute timeout
+            time.sleep(0.02)   # compute timeout
 
     def get_lframe(self):
         """Return the latest frame"""

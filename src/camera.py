@@ -15,6 +15,7 @@ functions the object can call:
 import threading
 import time
 import cv2
+from detector import letterbox
 
 
 class Camera:
@@ -38,7 +39,7 @@ class Camera:
             ret, frame = self.source.read()
             if ret:
                 self.frame = frame
-            time.sleep(0.03) 
+            time.sleep(0.01)   # compute timeout
 
     def get_lframe(self):
         """Return the latest frame"""
@@ -57,12 +58,14 @@ if __name__ == "__main__":
     cam = Camera(source=0)
     cam.start()
 
-    for _ in range(100):  # example main-thread loop
+    while True:  # example main-thread loop
         frame = cam.get_lframe()
         if frame is not None:
+            frame = letterbox(frame, (640, 480))
             cv2.imshow("Frame", frame)
         if cv2.waitKey(1) & 0xFF == ord("q"):
             break
-        time.sleep(0.02)
+        time.sleep(0.02)      # time alloted for computation per frame (20ms) ~30ms per frame makes 30 fps
+                              # so, 10 ms overhead
 
     cam.stop()

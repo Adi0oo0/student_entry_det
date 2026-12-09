@@ -253,9 +253,7 @@ class FaceDetector:
             })
         return results
 
-# Verification Routine for Live Camera or Static Image
 if __name__ == "__main__":
-    # Point this to your downloaded det_500m.onnx
     detector = FaceDetector(model_path="models/det_500m.onnx", conf_thresh=0.5, nms_thresh=0.4)
     
     cap = cv2.VideoCapture(0)
